@@ -85,6 +85,14 @@ const { Cluster } = require('puppeteer-cluster');
 * [Using a different puppeteer library (like puppeteer-core or puppeteer-firefox)](examples/different-puppeteer-library.js)
 * [Provide types for input/output with TypeScript generics](examples/typings.ts)
 
+## Connecting to an existing Chrome
+
+`puppeteerOptions` configures a local launch. For a browser you already run, the [remote browser example](examples/remote-browser.js) supplies a small adapter through the `puppeteer` option. It uses `puppeteer.connect()` and gives each job its own browser context. When the cluster closes, it disconnects the client and leaves Chrome running.
+
+Copy the example into a project with `puppeteer` and `puppeteer-cluster` installed. Set `CDP_URL` to the browser-level WebSocket URL and run `node remote-browser.js`. It creates two synthetic jobs with separate cookie stores and needs no website to visit. The adapter is scoped to `CONCURRENCY_CONTEXT`. If the browser stops, it must be restarted by whoever manages it.
+
+Keep the full WebSocket URL out of logs and source control if it includes a credential. For a hosted WSS example, see the [Cloudbrowser Puppeteer connection guide](https://cloudbrowser.tv/docs/connections).
+
 ## Concurrency implementations
 
 There are different concurrency models, which define how isolated each job is run. You can set it in the `options` when calling [Cluster.launch](#Clusterlaunchoptions). The default option is `Cluster.CONCURRENCY_CONTEXT`, but it is recommended to always specify which one you want to use.
